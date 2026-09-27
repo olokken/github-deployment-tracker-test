@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App One · Counter</title>
+    <style>
+      body { font: 1.1rem system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #edf6ff; color: #17324d; }
+      main { text-align: center; padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 4px 24px #17324d18; }
+      output { display: block; font-size: 4rem; margin: 1rem; }
+      button { font: inherit; padding: .6rem 1.2rem; border: 0; border-radius: .5rem; background: #1463a5; color: white; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>App One</h1>
+      <p>A tiny counter.</p>
+      <output id="count">0</output>
+      <button id="increment" type="button">Add one</button>
+    </main>
+    <script>
+      let count = 0;
+      document.getElementById('increment').addEventListener('click', () => {
+        document.getElementById('count').textContent = String(++count);
+      });
+    </script>
+  </body>
+</html>

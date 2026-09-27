@@ -1,0 +1,28 @@
+name: Deploy App One
+run-name: Deploy App One ${{ inputs.release_tag }} to ${{ inputs.target }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment environment
+        type: choice
+        required: true
+        options: [test, production]
+      release_tag:
+        description: Existing shared release tag (for example v1.0.0)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-shared.yml
+    with:
+      app: app-one
+      target: ${{ inputs.target }}
+      release_tag: ${{ inputs.release_tag }}
