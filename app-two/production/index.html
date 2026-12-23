@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App Two · Greeting</title>
+    <style>
+      body { font: 1.1rem system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff5e9; color: #543518; }
+      main { text-align: center; padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 4px 24px #54351818; }
+      input, button { font: inherit; padding: .6rem; border-radius: .5rem; }
+      input { max-width: 12rem; border: 1px solid #b19b82; }
+      button { border: 0; background: #a45312; color: white; cursor: pointer; }
+      output { display: block; margin-top: 1.5rem; min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>App Two</h1>
+      <p>A tiny greeter.</p>
+      <form id="greeting">
+        <label for="name">Your name</label>
+        <input id="name" name="name" required>
+        <button type="submit">Say hello</button>
+      </form>
+      <output id="message" aria-live="polite"></output>
+    </main>
+    <script>
+      document.getElementById('greeting').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        document.getElementById('message').textContent = name ? `Hello, ${name}!` : '';
+      });
+    </script>
+  </body>
+</html>
