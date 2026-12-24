@@ -1,5 +1,5 @@
 name: Deploy App One
-run-name: Deploy App One ${{ inputs.release_tag }} to ${{ inputs.target }}
+run-name: Deploy App One ${{ github.ref_name }} to ${{ inputs.target }}
 
 on:
   workflow_dispatch:
@@ -9,10 +9,6 @@ on:
         type: choice
         required: true
         options: [test, production]
-      release_tag:
-        description: Existing shared release tag (for example v1.0.0)
-        type: string
-        required: true
 
 permissions:
   contents: write
@@ -25,4 +21,3 @@ jobs:
     with:
       app: app-one
       target: ${{ inputs.target }}
-      release_tag: ${{ inputs.release_tag }}
