@@ -27,7 +27,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: ${{ inputs.app }}-${{ inputs.target }}
+      name: ${{ inputs.target }}
       url: ${{ steps.publish.outputs.page_url }}${{ inputs.app }}/${{ inputs.target }}/
     steps:
       - name: Check out main and release tags
