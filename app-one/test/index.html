@@ -17,11 +17,16 @@
       <p>A tiny counter.</p>
       <output id="count">0</output>
       <button id="increment" type="button">Add one</button>
+      <button id="reset" type="button">Reset</button>
     </main>
     <script>
       let count = 0;
       document.getElementById('increment').addEventListener('click', () => {
         document.getElementById('count').textContent = String(++count);
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        count = 0;
+        document.getElementById('count').textContent = String(count);
       });
     </script>
   </body>
