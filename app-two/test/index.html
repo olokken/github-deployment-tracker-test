@@ -21,6 +21,7 @@
         <label for="name">Your name</label>
         <input id="name" name="name" required>
         <button type="submit">Say hello</button>
+        <button id="clear" type="button">Clear</button>
       </form>
       <output id="message" aria-live="polite"></output>
     </main>
@@ -29,6 +30,10 @@
         event.preventDefault();
         const name = document.getElementById('name').value.trim();
         document.getElementById('message').textContent = name ? `Hello, ${name}!` : '';
+      });
+      document.getElementById('clear').addEventListener('click', () => {
+        document.getElementById('greeting').reset();
+        document.getElementById('message').textContent = '';
       });
     </script>
   </body>
